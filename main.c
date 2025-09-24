@@ -13,7 +13,7 @@ void seed_players() {
         });
     add_player((Player){
             .name = "Alex",
-            .health = 88,
+            .health = 90,
             .max_health = 120,
             .score = 100.0,
             .role = Admin
@@ -30,17 +30,14 @@ void seed_players() {
 int main(void) {
     player_repository_init();
     seed_players();
-    const Player* player = find_by_name("John");
+    const Player* player1 = find_by_name("John");
+    const Player* player2 = find_by_name("Alex");
 
-     const Player_Field_Mask mask = {
-        .name = true,
-        .health = true,
-        .max_health = true,
-        .score = true,
-        .role = true
-    };
-
-    print_player_with_field_mask(player, &mask);
+    if (compare_players_with_field_mask(player1, player2, Score | Health)) {
+        printf("equal");
+    } else {
+        printf("different");
+    }
 
     return 0;
 }
