@@ -1,4 +1,5 @@
 #pragma once
+#include "array_list.h"
 #include "types.h"
 
 typedef enum role {
@@ -25,3 +26,6 @@ typedef enum player_field_mask {
 
 void print_player_with_field_mask(const Player* player, u8 mask);
 bool compare_players_with_field_mask(const Player* player1, const Player* player2, u8 mask);
+void update_player_with_field_mask(Player* player, const Player* new_values, u8 mask);
+void copy_players_with_field_mask(const Array_List* players, const Player* src, u8 compare_mask, u8 replace_mask);
+bool has_fields(u8 mask, u8 required);
