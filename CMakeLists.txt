@@ -6,4 +6,7 @@ set(CMAKE_C_STANDARD 23)
 add_executable(field_mask main.c
         src/player_repository.h
         src/player.h
-        src/repository/player_repository.c)
+        src/array_list/array_list.c
+        src/repository/player_repository.c
+        src/player/player.c
+)

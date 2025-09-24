@@ -6,16 +6,20 @@ typedef enum role {
 } Role;
 
 typedef struct player {
-    int id;
     const char* name;
     int health;
     int max_health;
-    float score;
+    double score;
     Role role;
 } Player;
 
-typedef struct player_list {
-    Player* players;
-    int players_size;
-} Player_List;
+typedef struct player_field_mask {
+    bool name;
+    bool health;
+    bool max_health;
+    bool score;
+    bool role;
+} Player_Field_Mask;
 
+
+void print_player_with_field_mask(const Player* player, const Player_Field_Mask* mask);
